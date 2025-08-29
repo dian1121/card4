@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致点灯人 - 教师节贺卡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fdf5e6;
+            font-family: 'Ma Shan Zheng', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 800px;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            color: #d4a373;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .poem {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            color: #5a3a2b;
+            margin: 0 auto;
+            max-width: 600px;
+        }
+        
+        .highlight {
+            color: #c0392b;
+            font-weight: bold;
+        }
+        
+        .signature {
+            margin-top: 40px;
+            font-size: 1.8rem;
+            color: #8b572a;
+        }
+        
+        .petal {
+            position: absolute;
+            background-color: #ffeb3b;
+            opacity: 0.7;
+            border-radius: 50% 50% 0 50%;
+            animation: falling linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes falling {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+        
+        .light {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,235,59,0.8) 0%, rgba(255,235,59,0) 70%);
+            border-radius: 50%;
+            animation: pulse 3s infinite alternate;
+            z-index: 0;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+        
+        .lamp {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            background-color: #f5deb3;
+            border-radius: 50% 50% 0 0;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        .lamp:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background-color: #8b572a;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="light" style="top: 20%; left: 30%;"></div>
+    <div class="light" style="top: 60%; left: 70%;"></div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="title">致点灯人</div>
+            <div class="poem">
+                "当我说'<span class="highlight">长大后我就成了您</span>'，<br>
+                才懂得那支<span class="highlight">红笔</span>批改的何止是作业——<br>
+                您把整个世界的可能性，<br>
+                悄悄塞进了我们的书包。<br><br>
+                今天请允许我们为您点亮一盏灯，<br>
+                让温暖在您窗前流淌成河。"
+            </div>
+            <div class="signature">教师节快乐</div>
+            <div class="lamp"></div>
+        </div>
+    </div>
+    
+    <script>
+        function createPetals() {
+            const petalCount = 30;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                const size = Math.random() * 15 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.top = `${-size}px`;
+                
+                const duration = Math.random() * 10 + 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                
+                document.body.appendChild(petal);
+            }
+        }
+        
+        window.onload = function() {
+            createPetals();
+        };
+    </script>
+</body>
+</html>
